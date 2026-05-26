@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CaseTrack is a static CRM-style case management demo for support queues, SLA tracking, assignments, and customer follow-up." />
+  <title>CaseTrack CRM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <nav class="top-nav" aria-label="Primary">
+        <div class="brand">
+          <span class="brand-mark">CT</span>
+          <div>
+            <h1>CaseTrack</h1>
+            <p>Customer case workflow</p>
+          </div>
+        </div>
+        <div class="nav-actions">
+          <button class="ghost-btn" id="reset-demo">Reset Demo</button>
+          <button class="primary-btn" id="open-new-case">New Case</button>
+        </div>
+      </nav>
+
+      <section class="hero-content">
+        <div>
+          <p class="eyebrow">CRM support workspace</p>
+          <h2>Track the queue, protect the SLA, and keep follow-up moving.</h2>
+        </div>
+        <div class="hero-card">
+          <span>Today</span>
+          <strong id="hero-open-count">0</strong>
+          <p>active customer cases</p>
+        </div>
+      </section>
+    </header>
+
+    <main class="workspace">
+      <section class="toolbar" aria-label="Case filters">
+        <div class="search-wrap">
+          <label for="case-search">Search Cases</label>
+          <input id="case-search" type="search" placeholder="Search customer, case, owner, or topic" />
+        </div>
+        <div class="control-row">
+          <label>
+            Priority
+            <select id="priority-filter">
+              <option value="All">All Priorities</option>
+              <option value="Urgent">Urgent</option>
+              <option value="High">High</option>
+              <option value="Normal">Normal</option>
+            </select>
+          </label>
+          <label>
+            Owner
+            <select id="owner-filter">
+              <option value="All">All Owners</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="metrics" id="metrics" aria-label="Case metrics"></section>
+
+      <section class="board" aria-label="Case board">
+        <div class="lane" data-status="New">
+          <header><h3>New</h3><span id="count-new">0</span></header>
+          <div class="case-list" id="lane-new"></div>
+        </div>
+        <div class="lane" data-status="In Progress">
+          <header><h3>In Progress</h3><span id="count-in-progress">0</span></header>
+          <div class="case-list" id="lane-in-progress"></div>
+        </div>
+        <div class="lane" data-status="Waiting on Customer">
+          <header><h3>Waiting</h3><span id="count-waiting-on-customer">0</span></header>
+          <div class="case-list" id="lane-waiting-on-customer"></div>
+        </div>
+        <div class="lane" data-status="Closed">
+          <header><h3>Closed</h3><span id="count-closed">0</span></header>
+          <div class="case-list" id="lane-closed"></div>
+        </div>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <p class="eyebrow">Team Load</p>
+            <h3>Owner Workload</h3>
+          </div>
+          <div class="workload-list" id="workload-list"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <p class="eyebrow">Mock Backend</p>
+            <h3>API Response</h3>
+          </div>
+          <select id="api-select">
+            <option value="summary">GET /api/summary</option>
+            <option value="cases">GET /api/cases</option>
+            <option value="owners">GET /api/owners</option>
+            <option value="activities">GET /api/activities</option>
+          </select>
+          <pre id="api-output"></pre>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <aside class="detail-drawer" id="case-drawer" aria-hidden="true">
+    <div class="drawer-shell">
+      <button class="close-btn" id="close-drawer" aria-label="Close case details">x</button>
+      <div id="case-detail"></div>
+    </div>
+  </aside>
+
+  <dialog id="case-dialog" class="case-dialog">
+    <form method="dialog" id="case-form">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">New Case</p>
+          <h3>Create Customer Case</h3>
+        </div>
+        <button class="close-btn" value="cancel" aria-label="Close dialog">x</button>
+      </div>
+      <label>
+        Customer
+        <input id="new-customer" required maxlength="60" placeholder="Example: Amelia Johnson" />
+      </label>
+      <label>
+        Topic
+        <input id="new-topic" required maxlength="80" placeholder="Example: Billing adjustment request" />
+      </label>
+      <label>
+        Priority
+        <select id="new-priority" required>
+          <option value="Normal">Normal</option>
+          <option value="High">High</option>
+          <option value="Urgent">Urgent</option>
+        </select>
+      </label>
+      <label>
+        Notes
+        <textarea id="new-notes" required rows="4" maxlength="220" placeholder="Add context for the support team."></textarea>
+      </label>
+      <div class="dialog-actions">
+        <button class="ghost-btn" value="cancel">Cancel</button>
+        <button class="primary-btn" value="default">Create Case</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/seedData.js"></script>
+  <script src="js/caseService.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

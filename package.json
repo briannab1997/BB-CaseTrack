@@ -1,0 +1,18 @@
+{
+  "name": "casetrack",
+  "version": "1.0.0",
+  "description": "Static CRM-style case management demo with a mock backend layer.",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node tests/caseService.test.js"
+  },
+  "keywords": [
+    "crm",
+    "case-management",
+    "javascript",
+    "portfolio",
+    "workflow"
+  ],
+  "author": "Brianna Brockington",
+  "license": "MIT"
+}
